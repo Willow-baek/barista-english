@@ -118,6 +118,16 @@
           ['Me', 'and I’d love to be part of that journey.', '그 여정에 함께하고 싶어요.'],
         ],
       },
+      { title: '멜버른에 온 이유 · 바리스타 멘토',
+        audioIds: ['mentor-001', 'mentor-002', 'mentor-003', 'mentor-004', 'mentor-005'],
+        lines: [
+          ['Me', 'When I was working in Korea,', '제가 한국에서 일할 때,'],
+          ['Me', 'my barista mentor had worked as a head barista in Melbourne.', '제 바리스타 멘토는 멜버른에서 헤드 바리스타로 일한 경험이 있었어요.'],
+          ['Me', 'He told me Melbourne was the best place for coffee.', '멘토는 커피라면 멜버른이 최고라고 했어요.'],
+          ['Me', 'So, of course, I had to come here!', '그래서 당연히 저도 여기 와봐야겠다고 생각했죠!'],
+          ['Me', 'That’s actually what brought me here.', '사실 그게 제가 여기 오게 된 이유예요.'],
+        ],
+      },
       { title: '지원 동기 · 전체 답변', lines: [
         ['Manager', 'Why do you want to work here?', '왜 이곳에서 일하고 싶으세요?'],
         ['Me', brandAnswerChunks.map(([, en]) => en).join(' '), '제가 멜버른에 온 이유 중 하나는 단순히 더 좋은 바리스타가 되기 위해서만은 아니에요. 로컬 커피 비즈니스가 어떻게 사람들이 진심으로 애정을 느끼는 상징적인 브랜드로 성장할 수 있는지 배우고 싶었어요. 여러분은 그걸 정말 잘 해낸 것 같고, 저도 그 여정에 함께하고 싶어요.'],
