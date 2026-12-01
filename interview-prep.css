@@ -1,0 +1,47 @@
+.interview-prep-head { margin-bottom: 1.7rem; }
+.interview-prep-head h2 {
+  margin: 0 0 8px;
+  color: var(--espresso);
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.interview-prep-head p {
+  margin: 0;
+  color: var(--coffee);
+  font-size: 13px;
+  line-height: 1.6;
+}
+#panel-interviewbrand .section-label,
+#panel-interviewdeep .section-label,
+#panel-interviewschedule .section-label { font-weight: 500; }
+.interview-topic {
+  color: var(--coffee);
+  font-size: 10px;
+  font-weight: 600;
+}
+.interview-note {
+  margin: 1rem 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--foam);
+  color: var(--espresso);
+  font-size: 12px;
+  line-height: 1.65;
+}
+#panel-interviewbrand .bubble,
+#panel-interviewdeep .bubble,
+#panel-interviewschedule .bubble { overflow-wrap: anywhere; }
+#panel-interviewbrand .bubble:focus-visible,
+#panel-interviewdeep .bubble:focus-visible,
+#panel-interviewschedule .bubble:focus-visible,
+#panel-interviewbrand .speak-btn:focus-visible,
+#panel-interviewdeep .speak-btn:focus-visible,
+#panel-interviewschedule .speak-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .interview-prep-head h2 { font-size: 25px; }
+}

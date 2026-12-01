@@ -1,0 +1,90 @@
+#panel-jobpractice .job-practice-head { margin-bottom: 1.5rem; }
+
+#panel-jobpractice .job-practice-head h2 {
+  margin: 0 0 8px;
+  color: var(--espresso);
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+#panel-jobpractice .job-practice-head p {
+  margin: 0;
+  color: var(--coffee);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.job-practice-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.job-practice-toolbar button,
+.job-practice-toolbar select {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--milk);
+  color: var(--espresso);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.job-practice-toolbar button[data-job-practice-role="all"] {
+  background: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--cream);
+}
+
+.job-practice-toolbar button:disabled { opacity: .5; cursor: not-allowed; }
+.job-practice-toolbar button:hover:not(:disabled),
+.job-practice-toolbar select:hover { border-color: var(--latte); }
+
+.job-practice-toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--coffee);
+  font-size: 12px;
+}
+
+.job-practice-status {
+  margin: 0 0 1.6rem;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.job-practice-section { margin: 0 0 2.5rem; }
+.job-practice-section .section-label { margin: 0 0 1rem; font-weight: 500; }
+.job-practice-lines { gap: 10px; }
+
+.job-practice-line .bubble { overflow-wrap: anywhere; }
+.job-practice-line .bubble:focus-visible,
+.job-practice-line .speak-btn:focus-visible,
+.job-practice-toolbar button:focus-visible,
+.job-practice-toolbar select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.job-practice-line.is-playing .speak-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  #panel-jobpractice .job-practice-head h2 { font-size: 25px; }
+  .job-practice-toolbar button,
+  .job-practice-toolbar select { min-height: 44px; }
+  .job-practice-line .bubble { max-width: calc(100% - 52px); }
+}
