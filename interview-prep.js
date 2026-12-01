@@ -106,11 +106,18 @@
       ] },
     ],
     brand: [
-      { title: 'Puzzle Coffee · 지원 동기', audioIds: ['puzzle-001', 'puzzle-002', 'puzzle-003'], lines: [
-        ['Me', 'When I first heard about Puzzle Coffee, I thought it was more than just a coffee shop. It was an iconic brand from Melbourne.', 'Puzzle Coffee를 처음 알게 됐을 때, 단순한 커피숍 이상이라고 생각했어요. 멜버른에서 탄생한 상징적인 브랜드였죠.'],
-        ['Me', 'And when I learned about your brand story, I thought, “Wow, this is exactly what I want to learn about!”', '그리고 여러분의 브랜드 스토리를 알게 됐을 때, ‘와, 이게 바로 내가 배우고 싶었던 거야!’라고 생각했어요.'],
-        ['Me', 'I want to see how a local coffee brand like yours continues to grow, and I’d love to be part of that journey.', '여러분과 같은 로컬 커피 브랜드가 어떻게 계속 성장하는지 지켜보고 싶고, 그 여정에 함께하고 싶어요.'],
-      ] },
+      { title: 'Puzzle Coffee · 지원 동기',
+        audioIds: ['puzzle-chunk-001', 'puzzle-chunk-002', 'puzzle-chunk-003', 'puzzle-chunk-004', 'puzzle-chunk-005', 'puzzle-chunk-006', 'puzzle-chunk-007'],
+        lines: [
+          ['Me', 'When I first heard about Puzzle Coffee,', 'Puzzle Coffee를 처음 알게 됐을 때,'],
+          ['Me', 'I thought it was more than just a coffee shop.', '단순한 커피숍 이상이라고 생각했어요.'],
+          ['Me', 'It was an iconic brand from Melbourne.', '멜버른에서 탄생한 상징적인 브랜드였죠.'],
+          ['Me', 'And when I learned about your brand story, I thought,', '그리고 여러분의 브랜드 스토리를 알게 됐을 때 이런 생각이 들었어요.'],
+          ['Me', '“Wow, this is exactly what I want to learn about!”', '‘와, 이게 바로 내가 배우고 싶었던 거야!’'],
+          ['Me', 'I want to see how a local coffee brand like yours continues to grow,', '여러분과 같은 로컬 커피 브랜드가 어떻게 계속 성장하는지 지켜보고 싶고,'],
+          ['Me', 'and I’d love to be part of that journey.', '그 여정에 함께하고 싶어요.'],
+        ],
+      },
       { title: '지원 동기 · 전체 답변', lines: [
         ['Manager', 'Why do you want to work here?', '왜 이곳에서 일하고 싶으세요?'],
         ['Me', brandAnswerChunks.map(([, en]) => en).join(' '), '제가 멜버른에 온 이유 중 하나는 단순히 더 좋은 바리스타가 되기 위해서만은 아니에요. 로컬 커피 비즈니스가 어떻게 사람들이 진심으로 애정을 느끼는 상징적인 브랜드로 성장할 수 있는지 배우고 싶었어요. 여러분은 그걸 정말 잘 해낸 것 같고, 저도 그 여정에 함께하고 싶어요.'],
