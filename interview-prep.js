@@ -10,6 +10,16 @@
   ];
 
   const groups = {
+    employment: [
+      { title: '파트타임 지원 · 현재 근무 상황', fullAudio: 'audiio/audio/interview-employment/full.mp3', lines: [
+        ['Manager', 'Are you looking for part-time work?', '파트타임 일자리를 찾고 계세요?'],
+        ['Me', 'Yes, I’m looking for a part-time barista role. I’d love to pick up a few more shifts.', '네, 파트타임 바리스타 자리를 찾고 있어요. 근무를 몇 번 더 하고 싶어요.'],
+        ['Manager', 'Are you working anywhere at the moment?', '지금 일하고 있는 곳이 있어요?'],
+        ['Me', 'Yeah, I actually got offers from a few cafés, and I’ve just started working at one of them. The current barista’s staying until the new year, so they suggested I work as an all-rounder for now. I thought it’d be a good chance to see how the whole café runs.', '네, 카페 몇 곳에서 일자리 제안을 받았고 그중 한 곳에서 일하기 시작했어요. 지금 바리스타가 새해까지 일할 예정이라 당분간은 올라운더로 일해보라고 하셨어요. 카페가 전체적으로 어떻게 돌아가는지 배울 좋은 기회라고 생각했어요.'],
+        ['Manager', 'What are you looking for in your next role?', '다음 일자리에서는 어떤 일을 하고 싶으세요?'],
+        ['Me', 'I’d love to spend more time on the coffee machine and keep my barista skills sharp.', '커피 머신을 더 많이 다루면서 바리스타 감을 유지하고 싶어요.'],
+      ] },
+    ],
     deep: [
       { title: '자기소개 · 레쥬매에 맞춰 말하기', lines: [
         ['Manager', 'Tell me a bit about yourself.', '본인 소개를 간단히 해주시겠어요?'],
@@ -176,6 +186,7 @@
   const icon = '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
 
   const contentIds = {
+    employment: 'interview-employment',
     deep: 'interviewDeepContent',
     schedule: 'interviewScheduleContent',
     brand: 'interviewBrandContent',
@@ -189,19 +200,28 @@
       const rows = section.lines.map(([speaker, en, ko, topic], lineIndex) => {
         const counter = speaker === 'Me' ? 'me' : 'john';
         const voice = speaker === 'Rebecca' ? 'rebecca' : counter;
-        const id = section.audioIds?.[lineIndex] ?? (groupName === 'brand'
-          ? `brand-${String(++brandLine).padStart(3, '0')}`
-          : `${voice}-${String(++counters[counter]).padStart(3, '0')}`);
-        const audio = groupName === 'brand'
-          ? `audiio/audio/interview-brand/${id}.m4a?v=20261201-1`
-          : `audiio/audio/interview-prep/${id}.m4a?v=20261130-2`;
+        let id;
+        let audio;
+        if (groupName === 'employment') {
+          id = `employment-${String(lineIndex + 1).padStart(3, '0')}`;
+          audio = `audiio/audio/interview-employment/${id}.m4a`;
+        } else if (groupName === 'brand') {
+          id = section.audioIds?.[lineIndex] ?? `brand-${String(++brandLine).padStart(3, '0')}`;
+          audio = `audiio/audio/interview-brand/${id}.m4a?v=20261201-1`;
+        } else {
+          id = section.audioIds?.[lineIndex] ?? `${voice}-${String(++counters[counter]).padStart(3, '0')}`;
+          audio = `audiio/audio/interview-prep/${id}.m4a?v=20261130-2`;
+        }
         allLines.push({ id, speaker, en, ko, audio });
         const right = speaker !== 'Me';
         const button = `<button type="button" class="speak-btn" data-interview-audio="${audio}" aria-label="${escapeHtml(en)} 듣기">${icon}</button>`;
         const bubble = `<div class="bubble${right ? ' right' : ''}" data-ko-text="${escapeHtml(ko)}" data-en-html="${escapeHtml('"' + en + '"')}" tabindex="0" role="button" aria-label="문장 언어 전환">"${escapeHtml(en)}"</div>`;
         return `<div class="chat-row"><div class="chat-who${right ? ' right' : ''}">${topic ? `<span class="interview-topic">${escapeHtml(topic)}</span>` : labels[speaker]}</div><div class="bubble-wrap${right ? ' right' : ''}">${right ? bubble + button : button + bubble}</div></div>`;
       }).join('');
-      return `<section class="section"><h2 class="section-label">${escapeHtml(section.title)}</h2><div class="chat">${rows}</div>${section.note ? `<p class="interview-note">${escapeHtml(section.note)}</p>` : ''}</section>`;
+      const fullAudio = section.fullAudio
+        ? `<button type="button" class="speak-btn interview-full-audio" data-interview-audio="${section.fullAudio}">${icon} 전체 대화 듣기</button>`
+        : '';
+      return `<section class="section"><h2 class="section-label">${escapeHtml(section.title)}</h2>${fullAudio}<div class="chat">${rows}</div>${section.note ? `<p class="interview-note">${escapeHtml(section.note)}</p>` : ''}</section>`;
     }).join('');
     root.addEventListener('click', event => {
       const button = event.target.closest('button[data-interview-audio]');
